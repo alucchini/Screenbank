@@ -33,7 +33,7 @@ Usage perso, sur un seul Mac. Pas d'App Store.
 - Aucune dépendance tierce : frameworks Apple uniquement.
 - DerivedData par défaut. Jamais de `-derivedDataPath` ni de dossier de build personnalisé.
 - Un seul dossier projet, jamais dupliqué. Git = historique.
-- Nouvelle feature : sa fiche dans `documentation/` d'abord, validée avant le code (skill `/create-feature`). Rien sur `main` sans pull request (règle d'équipe ; le dépôt étant public, GitHub peut désormais la bloquer, pas encore activé).
+- Nouvelle feature : sa fiche dans `documentation/` d'abord, validée avant le code (skill `/create-feature`). Rien sur `main` sans pull request (imposée par la règle GitHub « Protect main » : pull request obligatoire, ni force-push ni suppression, aucune exception).
 - Toujours répondre en français, simple, clair, concis.
 
 ## Architecture (détail : `.claude/01-architecture.md`)
@@ -109,4 +109,4 @@ Les tests du package passent par le plan de tests `Screenbank.xctestplan` du sch
 | 2026-11-06 | Phase 7 : exports calculés en mémoire puis enregistrés par `.fileExporter` (fichier déjà prêt) ; dessin Core Graphics + Core Text sans AppKit ; CRC32 via `zlib`, SHA-1 via CryptoKit ; format Sketch 136 ; planche seulement pour un flow ; pas de signets PDF ni de portée « sélection d'écrans » en V1. |
 | 2026-11-07 | Partage : signature sortie dans `Config/Signing.xcconfig` + `Local.xcconfig` non versionné ; README + licence MIT ; dépôt GitHub privé. |
 | 2026-11-07 | Documentation par feature dans `documentation/` (modèle `_modele.md`, fiches fidèles au code) + skill `/create-feature` (fiche → validation → code → tests → fiche à jour → PR en anglais). Protection de `main` refusée par GitHub (dépôt privé, compte gratuit) : dépôt gardé privé, règle « tout par PR » écrite seulement. |
-| 2026-12-13 | Open source : dépôt public `alucchini/Screenbank`, historique repris en un seul commit (l'ancien, avec PR et tags `phase-*`, est gardé en privé dans `Screenbank-archive`) ; sous-système de log `Screenbank` (plus d'identifiant perso) ; README en anglais (`README.fr.md` en français), icône exportée dans `.github/icon.png`. |
+| 2026-12-13 | Open source : dépôt public `alucchini/Screenbank`, historique repris en un seul commit (l'ancien, avec PR et tags `phase-*`, est gardé en privé dans `Screenbank-archive`) ; sous-système de log `Screenbank` (plus d'identifiant perso) ; README en anglais (`README.fr.md` en français), icône exportée dans `.github/icon.png` ; protection de `main` activée (ruleset, 0 approbation requise : on peut fusionner sa propre PR). |
