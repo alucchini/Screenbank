@@ -1,0 +1,309 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5B0000000000000000000021 /* CaptureKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000011 /* CaptureKit */; };
+		5B0000000000000000000022 /* DetectionKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000012 /* DetectionKit */; };
+		5B0000000000000000000023 /* ProcessingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000013 /* ProcessingKit */; };
+		5B0000000000000000000024 /* LibraryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000014 /* LibraryKit */; };
+		5B0000000000000000000025 /* TaggingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000015 /* TaggingKit */; };
+		5B0000000000000000000026 /* ExportKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000016 /* ExportKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5B0000000000000000000040 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		5B0000000000000000000030 /* ScreenbankKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = ScreenbankKit; sourceTree = "<group>"; };
+		5B0000000000000000000004 /* Screenbank.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Screenbank.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5B0000000000000000000005 /* Screenbank */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Screenbank;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5B0000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B0000000000000000000021 /* CaptureKit in Frameworks */,
+				5B0000000000000000000022 /* DetectionKit in Frameworks */,
+				5B0000000000000000000023 /* ProcessingKit in Frameworks */,
+				5B0000000000000000000024 /* LibraryKit in Frameworks */,
+				5B0000000000000000000025 /* TaggingKit in Frameworks */,
+				5B0000000000000000000026 /* ExportKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5B0000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				5B0000000000000000000041 /* Config */,
+				5B0000000000000000000030 /* ScreenbankKit */,
+				5B0000000000000000000005 /* Screenbank */,
+				5B0000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5B0000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5B0000000000000000000004 /* Screenbank.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5B0000000000000000000041 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5B0000000000000000000040 /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5B0000000000000000000006 /* Screenbank */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B000000000000000000000D /* Build configuration list for PBXNativeTarget "Screenbank" */;
+			buildPhases = (
+				5B0000000000000000000007 /* Sources */,
+				5B0000000000000000000008 /* Frameworks */,
+				5B0000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5B0000000000000000000005 /* Screenbank */,
+			);
+			name = Screenbank;
+			packageProductDependencies = (
+				5B0000000000000000000011 /* CaptureKit */,
+				5B0000000000000000000012 /* DetectionKit */,
+				5B0000000000000000000013 /* ProcessingKit */,
+				5B0000000000000000000014 /* LibraryKit */,
+				5B0000000000000000000015 /* TaggingKit */,
+				5B0000000000000000000016 /* ExportKit */,
+			);
+			productName = Screenbank;
+			productReference = 5B0000000000000000000004 /* Screenbank.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5B0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					5B0000000000000000000006 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 5B000000000000000000000A /* Build configuration list for PBXProject "Screenbank" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				Base,
+			);
+			mainGroup = 5B0000000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5B0000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5B0000000000000000000006 /* Screenbank */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5B0000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5B0000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5B000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5B000000000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		5B000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B0000000000000000000040 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Screenbank/Resources/Screenbank.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Screenbank utilise la caméra pour recevoir l'écran de ton iPhone branché en câble.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5B000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5B0000000000000000000040 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Screenbank/Resources/Screenbank.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Screenbank utilise la caméra pour recevoir l'écran de ton iPhone branché en câble.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5B000000000000000000000A /* Build configuration list for PBXProject "Screenbank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B000000000000000000000B /* Debug */,
+				5B000000000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5B000000000000000000000D /* Build configuration list for PBXNativeTarget "Screenbank" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B000000000000000000000E /* Debug */,
+				5B000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5B0000000000000000000011 /* CaptureKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CaptureKit;
+		};
+		5B0000000000000000000012 /* DetectionKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DetectionKit;
+		};
+		5B0000000000000000000013 /* ProcessingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ProcessingKit;
+		};
+		5B0000000000000000000014 /* LibraryKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LibraryKit;
+		};
+		5B0000000000000000000015 /* TaggingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaggingKit;
+		};
+		5B0000000000000000000016 /* ExportKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ExportKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5B0000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Deux écrans derrière, plus petits, en éventail : ils ne dépassent que sur les côtés. -->
+  <rect x="352" y="192" width="320" height="640" rx="64" fill="#FFFFFF" fill-opacity="0.55" transform="translate(0 -30) rotate(-16 512 832) translate(512 832) scale(0.88) translate(-512 -832)"/>
+  <rect x="352" y="192" width="320" height="640" rx="64" fill="#FFFFFF" fill-opacity="0.55" transform="translate(0 -30) rotate(16 512 832) translate(512 832) scale(0.88) translate(-512 -832)"/>
+</svg>

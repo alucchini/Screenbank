@@ -1,0 +1,55 @@
+{
+  "configurations": [
+    {
+      "id": "28D2C6E0-B3D3-4909-9F00-2BBC2F3E21BD",
+      "name": "Configuration 1",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {},
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:ScreenbankKit",
+        "identifier": "CaptureKitTests",
+        "name": "CaptureKitTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:ScreenbankKit",
+        "identifier": "DetectionKitTests",
+        "name": "DetectionKitTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:ScreenbankKit",
+        "identifier": "ProcessingKitTests",
+        "name": "ProcessingKitTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:ScreenbankKit",
+        "identifier": "LibraryKitTests",
+        "name": "LibraryKitTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:ScreenbankKit",
+        "identifier": "TaggingKitTests",
+        "name": "TaggingKitTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:ScreenbankKit",
+        "identifier": "ExportKitTests",
+        "name": "ExportKitTests"
+      }
+    }
+  ],
+  "version": 1
+}

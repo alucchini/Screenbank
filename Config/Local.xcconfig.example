@@ -1,0 +1,8 @@
+// Copie ce fichier en Config/Local.xcconfig (ignoré par Git) et remplis tes valeurs.
+// Équipe : Xcode > Réglages > Comptes, ou `security find-identity -v -p codesigning` (code entre parenthèses).
+
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM = ABCDE12345
+// Préfixe à toi : l'identifiant d'app doit être unique par équipe Apple.
+BUNDLE_ID_PREFIX = com.tonpseudo

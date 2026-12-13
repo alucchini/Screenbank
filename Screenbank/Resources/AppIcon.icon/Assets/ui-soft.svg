@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Maquette, éléments clairs : image et sous-titre. -->
+  <rect x="384" y="268" width="256" height="180" rx="32" fill="#C7BFFF"/>
+  <rect x="384" y="536" width="156" height="24" rx="12" fill="#A79CFA"/>
+</svg>
