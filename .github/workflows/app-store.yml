@@ -1,0 +1,88 @@
+# Envoie un build de Screenbank sur App Store Connect (Mac App Store), lancé à la main (onglet Actions).
+#
+# Prérequis (une seule fois) :
+#   - la fiche de l'app existe dans App Store Connect (l'API d'Apple ne sait pas la créer),
+#     avec le même identifiant de bundle que BUNDLE_ID_PREFIX + « .Screenbank » ;
+#   - une clé API App Store Connect avec le rôle Admin (signature gérée par Apple dans le cloud).
+# Secrets : APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (contenu du .p8).
+# Variable : BUNDLE_ID_PREFIX (ex. com.tonpseudo).
+#
+# Le build arrive dans App Store Connect > TestFlight. L'envoi à la revue reste une action à part.
+
+name: App Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag ou branche à envoyer (ex. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Préparer la clé API et la signature
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUNDLE_ID_PREFIX: ${{ vars.BUNDLE_ID_PREFIX }}
+        run: |
+          test -n "$TEAM_ID" && test -n "$BUNDLE_ID_PREFIX"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/key.p8"
+          cat > Config/Local.xcconfig <<XC
+          CODE_SIGN_STYLE = Automatic
+          CODE_SIGN_IDENTITY = Apple Development
+          DEVELOPMENT_TEAM = $TEAM_ID
+          BUNDLE_ID_PREFIX = $BUNDLE_ID_PREFIX
+          XC
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+
+      - name: Archiver
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild archive \
+            -project Screenbank.xcodeproj -scheme Screenbank -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath "$RUNNER_TEMP/Screenbank.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+
+      - name: Envoyer sur App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Screenbank.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Nettoyer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"

@@ -15,9 +15,12 @@ Tu branches ton iPhone en câble, tu navigues dans une app : chaque nouvel écra
 - **Exports** : planche PNG, PDF, Sketch (importable dans Figma), JSON.
 
 ## Prérequis
-- macOS 26 ou plus récent, Xcode 27 ou plus récent.
+- macOS 26 ou plus récent (Xcode 27 ou plus récent pour compiler).
 - Un iPhone et son câble (l'iPhone doit être déverrouillé et « faire confiance » au Mac).
 - Facultatif : Apple Intelligence activé pour les suggestions de tags.
+
+## Télécharger
+Prends le `.dmg` de la dernière [release](https://github.com/alucchini/Screenbank/releases/latest), ouvre-le et glisse Screenbank dans Applications. Si macOS dit qu'il ne peut pas vérifier l'app : Réglages Système › Confidentialité et sécurité › **Ouvrir quand même**.
 
 ## Lancer le projet
 1. Ouvre `Screenbank.xcodeproj` et lance le schéma **Screenbank** (⌘R).
