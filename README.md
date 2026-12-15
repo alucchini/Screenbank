@@ -61,9 +61,15 @@ Library/
 
 ## Getting started
 
-**You need:** macOS 26 or later, Xcode 27 or later, and an iPhone with its cable. Apple Intelligence is optional, for tag suggestions.
+**You need:** macOS 26 or later and an iPhone with its cable. Apple Intelligence is optional, for tag suggestions.
 
-There's no prebuilt download yet: build it from source.
+### Download
+
+Get the latest `.dmg` from [Releases](https://github.com/alucchini/Screenbank/releases/latest), open it and drag Screenbank into Applications. If macOS says the app can't be checked, open System Settings › Privacy & Security and click **Open Anyway**.
+
+### Build from source
+
+You also need Xcode 27 or later.
 
 ```bash
 git clone https://github.com/alucchini/Screenbank.git && cd Screenbank

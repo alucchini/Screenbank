@@ -1,0 +1,121 @@
+# Publie Screenbank dans une GitHub Release : un .dmg à télécharger et glisser dans Applications.
+#
+# Déclenchement : push d'un tag `v*` (ex. v1.0.0), ou à la main (onglet Actions) avec un tag existant.
+#
+# Sans secrets : app signée localement (ad hoc). Elle marche, mais macOS demande de l'autoriser
+# au premier lancement (Réglages Système > Confidentialité et sécurité > « Ouvrir quand même »).
+#
+# Avec les secrets ci-dessous : signature Developer ID + notarisation Apple → s'ouvre sans alerte.
+#   DEVELOPER_ID_P12           certificat « Developer ID Application » exporté en .p12, encodé en base64
+#   DEVELOPER_ID_P12_PASSWORD  mot de passe du .p12
+#   APPLE_TEAM_ID              identifiant d'équipe (10 caractères)
+#   ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8   clé API App Store Connect (contenu du .p8) pour notarytool
+# Variable (pas secret) : BUNDLE_ID_PREFIX (ex. com.tonpseudo).
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag existant à publier (ex. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: xcode-27
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      HAS_SIGNING: ${{ secrets.DEVELOPER_ID_P12 != '' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Vérifier que le tag correspond à la version du projet
+        run: |
+          version=$(grep -m1 'MARKETING_VERSION' Screenbank.xcodeproj/project.pbxproj | sed -E 's/.*= *([^;]+);/\1/')
+          echo "Version du projet : $version · tag : $TAG"
+          test "v$version" = "$TAG"
+
+      - name: Préparer la signature Developer ID
+        if: env.HAS_SIGNING == 'true'
+        env:
+          P12: ${{ secrets.DEVELOPER_ID_P12 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUNDLE_ID_PREFIX: ${{ vars.BUNDLE_ID_PREFIX }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          kpass=$(uuidgen)
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$kpass" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$kpass" "$keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$kpass" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+          cat > Config/Local.xcconfig <<XC
+          CODE_SIGN_STYLE = Manual
+          CODE_SIGN_IDENTITY = Developer ID Application
+          DEVELOPMENT_TEAM = $TEAM_ID
+          BUNDLE_ID_PREFIX = ${BUNDLE_ID_PREFIX:-com.example}
+          OTHER_CODE_SIGN_FLAGS = --timestamp
+          XC
+
+      - name: Archiver
+        run: |
+          xcodebuild archive \
+            -project Screenbank.xcodeproj -scheme Screenbank -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath "$RUNNER_TEMP/Screenbank.xcarchive" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+          mkdir -p "$RUNNER_TEMP/dmg"
+          ditto "$RUNNER_TEMP/Screenbank.xcarchive/Products/Applications/Screenbank.app" "$RUNNER_TEMP/dmg/Screenbank.app"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/dmg/Screenbank.app"
+
+      - name: Créer le .dmg
+        run: |
+          ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
+          hdiutil create -volname "Screenbank" -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO \
+            "$RUNNER_TEMP/Screenbank-${TAG#v}.dmg"
+
+      - name: Signer et notariser le .dmg
+        if: env.HAS_SIGNING == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          dmg="$RUNNER_TEMP/Screenbank-${TAG#v}.dmg"
+          codesign --sign "Developer ID Application" --timestamp "$dmg"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/key.p8"
+          xcrun notarytool submit "$dmg" --wait \
+            --key "$RUNNER_TEMP/key.p8" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID"
+          rm "$RUNNER_TEMP/key.p8"
+          xcrun stapler staple "$dmg"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$dmg"
+
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dmg="$RUNNER_TEMP/Screenbank-${TAG#v}.dmg"
+          (cd "$RUNNER_TEMP" && shasum -a 256 "$(basename "$dmg")" > "$dmg.sha256")
+          if [ "$HAS_SIGNING" = "true" ]; then
+            note="Signée Developer ID et notarisée par Apple : ouvre le .dmg et glisse Screenbank dans Applications."
+          else
+            note="Ouvre le .dmg et glisse Screenbank dans Applications. L'app n'est pas notarisée : au premier lancement, macOS la bloque. Va dans Réglages Système > Confidentialité et sécurité, puis « Ouvrir quand même »."
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$dmg" "$dmg.sha256" --clobber
+          else
+            gh release create "$TAG" "$dmg" "$dmg.sha256" --title "Screenbank ${TAG#v}" \
+              --notes "$note"$'\n\n'"Requiert macOS 26 ou plus récent et un iPhone branché en câble." --generate-notes
+          fi
